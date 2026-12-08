@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-195536-C43F-MoutsinasConjecture36ForwardDemocracyCoefficientBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite directed graph $G$ satisfying the assumptions below, write $A=(a_{ij})$ for its weighted adjacency matrix. Set\n\n$$\nd_j=\\sum_i a_{ij},\\qquad M=(\\operatorname{diag}(d)-A)^{\\mathsf T},\\qquad W=\\sum_{i,j}a_{ij}.\n$$\n\nLet $g$ be a vector that minimizes $\\|Mx-d\\|_2$ over $x\\in\\mathbb R^n$ and has the least Euclidean norm among all those minimizers. The forward democracy coefficient is\n\n$$\n\\eta_f(G)=1-\\frac{\\sum_{i,j} a_{ij}(g_j-g_i)}{W}.\n$$\n\nDoes $\\eta_f(G)\\leq 1$ hold for every such graph?",
+          "title": "Moutsinas et al. Conjecture 3.6 on the forward democracy coefficient bound",
+          "value": "The proposed bound would put every weakly connected graph at or below the coefficient of a balanced graph. The backward bound is equivalent by reversing all arcs."
+        },
+        "zh": {
+          "statement": "设有限有向图 $G$ 满足下列假设，记其加权邻接矩阵为 $A=(a_{ij})$。令\n\n$$\nd_j=\\sum_i a_{ij},\\qquad M=(\\operatorname{diag}(d)-A)^{\\mathsf T},\\qquad W=\\sum_{i,j}a_{ij}.\n$$\n\n令 $g$ 为在 $x\\in\\mathbb R^n$ 上使 $\\|Mx-d\\|_2$ 最小、且在所有这样的最小化向量中欧几里得范数最小的向量。前向民主系数为\n\n$$\n\\eta_f(G)=1-\\frac{\\sum_{i,j} a_{ij}(g_j-g_i)}{W}.\n$$\n\n对每个这样的图，是否都有 $\\eta_f(G)\\leq 1$？",
+          "title": "Moutsinas 等人的猜想 3.6：前向民主系数的上界",
+          "value": "该上界询问每个弱连通图的前向民主系数是否至多为平衡图的系数。反转全部弧可得到等价的后向上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giannis Moutsinas",
+          "Choudhry Shuaib",
+          "Weisi Guo",
+          "Stephen Jarvis"
+        ],
+        "locator": "arXiv:1908.04358v4, §3.2, printed p. 9, Conjecture 3.6, first bullet, forward inequality. Definitions 3.1 and 3.2 are on pp. 6 and 8.",
+        "path": "README.md",
+        "prior_credit": "Moutsinas, Shuaib, Guo and Jarvis posed the weighted forward upper bound in arXiv:1908.04358v4 in 2020. The single-direction unweighted predecessor appears in the same authors’ 2019 v2, Conjecture 3.18, first bullet. TrureTuring refuted the weighted forward bound in HierarchyDemocracyRefutation.result at commit 0f32282effa807a75103fd2a4049cebab2bf2f71, using a six-vertex graph with unit arc weights and coefficient 901/898.",
+        "revision": "1876fffe683343be70555884c6d3653c4527e719",
+        "sha256": "ebb2bb121aa5a3a48e0a8dd8346c53ebdabf864384a119182bee838c2a22b3c4"
+      },
+      "state": "preparing",
+      "target_digest": "4afff9fa87553bc0ecbfe6cb71e1ea8d5b877e623ad2ad33d1bd2c8ee3819d1e"
+    }
+  }
 }
