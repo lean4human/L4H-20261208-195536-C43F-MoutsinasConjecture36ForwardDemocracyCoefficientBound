@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Thus $a_{ij}\\geq 0$, $a_{ii}=0$, and $a_{ij}>0$ exactly when there is an arc from $i$ to $j$.",
+      "id": "weighted-digraph",
+      "lean_fragment": "(∀ i j, 0 ≤ A i j) → (∀ i, A i i = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Weak connectivity is connectivity of the graph obtained by ignoring arc directions.",
+      "id": "weak-connectivity",
+      "lean_fragment": "(SimpleGraph.fromRel fun i j => 0 < A i j).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_j=\\sum_i a_{ij},\\qquad M=(\\operatorname{diag}(d)-A)^{\\mathsf T}",
+      "id": "forward-operator",
+      "lean_fragment": "(Matrix.diagonal (moutsinasIndegree A) - A)ᵀ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $g$ be a vector that minimizes $\\|Mx-d\\|_2$ over $x\\in\\mathbb R^n$ and has the least Euclidean norm among all those minimizers.",
+      "id": "minimum-norm-levels",
+      "lean_fragment": "∀ g, MoutsinasIsForwardLevels A g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weighted mean is defined for $W>0$.",
+      "id": "total-weight",
+      "lean_fragment": "0 < moutsinasTotalWeight A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\eta_f(G)=1-\\frac{\\sum_{i,j} a_{ij}(g_j-g_i)}{W}.",
+      "id": "forward-coefficient",
+      "lean_fragment": "1 - (∑ i, ∑ j, A i j * (g j - g i)) / moutsinasTotalWeight A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\eta_f(G)\\leq 1$ hold for every such graph?",
+      "id": "forward-upper-bound",
+      "lean_fragment": "moutsinasForwardDemocracy A g ≤ 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1876fffe683343be70555884c6d3653c4527e719",
+  "reading": {
+    "en": {
+      "contribution": "The question asks whether the coefficient of a balanced graph is an upper bound over finite weakly connected positively weighted simple digraphs. Reversing every arc interchanges the forward and backward coefficients.",
+      "credit": "Giannis Moutsinas, Choudhry Shuaib, Weisi Guo and Stephen Jarvis posed the weighted conjecture in arXiv:1908.04358v4 (7 October 2020), §3.2, p. 9. The same authors' 2019 v2 contains the unweighted predecessor. The later Lean refutation is credited to TrureTuring.",
+      "motivation": "The authors use the democracy coefficient to measure how strongly a network's influencers are themselves influenced. Lemma 3.5 assigns coefficient one to balanced graphs.",
+      "statement": "For a finite directed graph $G$ satisfying the assumptions below, write $A=(a_{ij})$ for its weighted adjacency matrix. Set\n\n$$\nd_j=\\sum_i a_{ij},\\qquad M=(\\operatorname{diag}(d)-A)^{\\mathsf T},\\qquad W=\\sum_{i,j}a_{ij}.\n$$\n\nLet $g$ be a vector that minimizes $\\|Mx-d\\|_2$ over $x\\in\\mathbb R^n$ and has the least Euclidean norm among all those minimizers. The forward democracy coefficient is\n\n$$\n\\eta_f(G)=1-\\frac{\\sum_{i,j} a_{ij}(g_j-g_i)}{W}.\n$$\n\nDoes $\\eta_f(G)\\leq 1$ hold for every such graph?",
+      "title": "Moutsinas et al. Conjecture 3.6 on the forward democracy coefficient bound"
+    },
+    "zh": {
+      "contribution": "本题询问平衡图的系数是否为有限弱连通正权简单有向图的统一上界。反转所有弧会交换前向和后向系数。",
+      "credit": "Giannis Moutsinas、Choudhry Shuaib、Weisi Guo 和 Stephen Jarvis 在 2020 年 10 月 7 日的 arXiv:1908.04358v4 第 3.2 节第 9 页提出带权猜想。相同作者 2019 年的 v2 有无权前身。后续 Lean 反例归功于 TrureTuring。",
+      "motivation": "论文用民主系数衡量网络中的影响者本身受到多大影响。引理 3.5 说明平衡图的两个系数都等于一。",
+      "statement": "设有限有向图 $G$ 满足下列假设，记其加权邻接矩阵为 $A=(a_{ij})$。令\n\n$$\nd_j=\\sum_i a_{ij},\\qquad M=(\\operatorname{diag}(d)-A)^{\\mathsf T},\\qquad W=\\sum_{i,j}a_{ij}.\n$$\n\n令 $g$ 为在 $x\\in\\mathbb R^n$ 上使 $\\|Mx-d\\|_2$ 最小、且在所有这样的最小化向量中欧几里得范数最小的向量。前向民主系数为\n\n$$\n\\eta_f(G)=1-\\frac{\\sum_{i,j} a_{ij}(g_j-g_i)}{W}.\n$$\n\n对每个这样的图，是否都有 $\\eta_f(G)\\leq 1$？",
+      "title": "Moutsinas 等人的猜想 3.6：前向民主系数的上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-195536-C43F-MoutsinasConjecture36ForwardDemocracyCoefficientBound",
+  "review_scope": {
+    "boundary_cases": "Positive total weight makes the edge-weighted mean defined. A singleton without arcs is outside that domain. Extending the mean by zero when the total weight vanishes gives coefficient one and preserves the universal upper-bound question.",
+    "correspondence": {
+      "conclusion": "For every such graph the forward democracy coefficient is at most one.",
+      "correspondence": "The Lean quantifiers range over every n and real Fin n adjacency matrix. Positivity defines arc support and Mathlib symmetrizes it for connectivity. The nested Euclidean comparisons and sum over ordered pairs realize the paper's two definitions.",
+      "definitions": "The weighted in-degree is the column sum. Forward levels first minimize the transposed in-degree Laplacian's Euclidean residual, then minimize vector norm among those minimizers. The forward coefficient subtracts the weighted mean of forward differences from one.",
+      "hypotheses": "Finite positively weighted weakly connected simple directed graphs. Loops are excluded, opposite arcs are allowed, and there is at least one arc so its weighted mean is defined.",
+      "reviewer": "site-review-YQ4Dgzxx6Vd-l2wz8ibfcw1Y186RWfOd-jLZIGz8veo",
+      "scope": "The first bullet's backward inequality is universally equivalent by transposition. The second bullet's balance equivalence and Appendix B's Conjecture B.3 have distinct conclusions.",
+      "source_statement": "arXiv:1908.04358v4, §3.2, printed p. 9, Conjecture 3.6, first bullet, eta_f(G) ≤ 1. The relevant definitions are the notation on p. 5, Definition 3.1 on p. 6 and Definition 3.2 on p. 8. The journal version repeats the conjecture in Scientific Reports 11, 13943 (2021)."
+    },
+    "dependencies": "The frozen target uses Mathlib real matrices, Euclidean norms, finite sums, and SimpleGraph.fromRel and Connected. The proof uses the fixed declaration D5.S3.Combinatorics.Graph.HierarchyDemocracyRefutation.result at 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+    "domains": "The graph has finitely many vertices with real weights. Fin n labels every finite vertex set up to relabeling. MoutsinasIsForwardLevels quantifies over all real n-vectors.",
+    "nonvacuity": "Finite-dimensional least squares and the least norm on the affine minimizer set give a unique level vector for each matrix. The pinned six-vertex counterexample checks all hypotheses with total weight twelve.",
+    "preparer": "site-publication-1876fffe683343be70555884c6d3653c4527e719",
+    "reviewer": "site-review-YQ4Dgzxx6Vd-l2wz8ibfcw1Y186RWfOd-jLZIGz8veo",
+    "source_sha256": "ebb2bb121aa5a3a48e0a8dd8346c53ebdabf864384a119182bee838c2a22b3c4",
+    "target_digest": "4afff9fa87553bc0ecbfe6cb71e1ea8d5b877e623ad2ad33d1bd2c8ee3819d1e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giannis Moutsinas",
+      "Choudhry Shuaib",
+      "Weisi Guo",
+      "Stephen Jarvis"
+    ],
+    "locator": "arXiv:1908.04358v4, §3.2, printed p. 9, Conjecture 3.6, first bullet, forward inequality. Definitions 3.1 and 3.2 are on pp. 6 and 8.",
+    "path": "README.md",
+    "prior_credit": "Moutsinas, Shuaib, Guo and Jarvis posed the weighted forward upper bound in arXiv:1908.04358v4 in 2020. The single-direction unweighted predecessor appears in the same authors’ 2019 v2, Conjecture 3.18, first bullet. TrureTuring refuted the weighted forward bound in HierarchyDemocracyRefutation.result at commit 0f32282effa807a75103fd2a4049cebab2bf2f71, using a six-vertex graph with unit arc weights and coefficient 901/898.",
+    "revision": "1876fffe683343be70555884c6d3653c4527e719",
+    "sha256": "ebb2bb121aa5a3a48e0a8dd8346c53ebdabf864384a119182bee838c2a22b3c4"
+  },
+  "source_digest": "ebb2bb121aa5a3a48e0a8dd8346c53ebdabf864384a119182bee838c2a22b3c4",
+  "sources": {
+    "README.md": {
+      "sha256": "ebb2bb121aa5a3a48e0a8dd8346c53ebdabf864384a119182bee838c2a22b3c4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Data.Matrix.Mul\n\nopen Matrix\n\n/-- The weighted in-degree of vertex j. -/\ndef moutsinasIndegree {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (j : Fin n) : ℝ :=\n  ∑ i, A i j\n\n/-- The Euclidean residual for the transposed in-degree Laplacian. -/\nnoncomputable def moutsinasForwardResidual {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (x : Fin n → ℝ) : ℝ :=\n  let M := (Matrix.diagonal (moutsinasIndegree A) - A)ᵀ\n  ‖(WithLp.toLp 2 (M *ᵥ x - moutsinasIndegree A) : EuclideanSpace ℝ (Fin n))‖\n\n/-- Forward hierarchical levels minimize the residual and have least norm among its minimizers. -/\ndef MoutsinasIsForwardLevels {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (g : Fin n → ℝ) : Prop :=\n  (∀ x, moutsinasForwardResidual A g ≤ moutsinasForwardResidual A x) ∧\n    ∀ x, (∀ y, moutsinasForwardResidual A x ≤ moutsinasForwardResidual A y) →\n      ‖(WithLp.toLp 2 g : EuclideanSpace ℝ (Fin n))‖ ≤\n        ‖(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin n))‖\n\n/-- The total arc weight. -/\ndef moutsinasTotalWeight {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  ∑ i, ∑ j, A i j\n\n/-- One minus the arc-weighted mean of the forward level differences. -/\nnoncomputable def moutsinasForwardDemocracy {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (g : Fin n → ℝ) : ℝ :=\n  1 - (∑ i, ∑ j, A i j * (g j - g i)) / moutsinasTotalWeight A\n\n/-- Moutsinas et al., Conjecture 3.6, first bullet, forward inequality. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ),\n    (∀ i j, 0 ≤ A i j) → (∀ i, A i i = 0) →\n    (SimpleGraph.fromRel fun i j => 0 < A i j).Connected →\n    0 < moutsinasTotalWeight A →\n    ∀ g, MoutsinasIsForwardLevels A g → moutsinasForwardDemocracy A g ≤ 1\n",
+    "state": "preparing",
+    "target_digest": "4afff9fa87553bc0ecbfe6cb71e1ea8d5b877e623ad2ad33d1bd2c8ee3819d1e"
+  },
+  "target_id": "proposition"
+}
