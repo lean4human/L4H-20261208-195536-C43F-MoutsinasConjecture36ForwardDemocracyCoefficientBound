@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper explicitly uses pairs of opposite arcs to encode undirected edges.",
+      "clause": "weighted-digraph",
+      "conclusion": "The bound is asserted for each graph represented by these data.",
+      "definitions": "Each strictly positive entry represents one arc of that weight. The diagonal is zero and both off-diagonal directions may be positive.",
+      "dependencies": "The frozen target uses Mathlib real matrices, Euclidean norms, finite sums, and SimpleGraph.fromRel and Connected. The proof uses the fixed declaration D5.S3.Combinatorics.Graph.HierarchyDemocracyRefutation.result at 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "hypotheses": "Arc weights are positive and absent arcs have zero entries.",
+      "nonvacuity": "A graph consisting of two vertices with one unit arc has such a matrix.",
+      "quantifiers": "Every finite order n and every real square matrix on Fin n.",
+      "scope_and_credit": "Giannis Moutsinas, Choudhry Shuaib, Weisi Guo and Stephen Jarvis posed the weighted conjecture in arXiv:1908.04358v4 (7 October 2020), §3.2, p. 9. The same authors' 2019 v2 contains the unweighted predecessor. The later Lean refutation is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single arc connects its two endpoints in the underlying simple graph.",
+      "clause": "weak-connectivity",
+      "conclusion": "Orientation of each arc has no bearing on the connectivity hypothesis.",
+      "definitions": "For distinct vertices i and j, adjacency means A i j > 0 or A j i > 0. Connected asserts existence of undirected walks between vertices.",
+      "dependencies": "The frozen target uses Mathlib real matrices, Euclidean norms, finite sums, and SimpleGraph.fromRel and Connected. The proof uses the fixed declaration D5.S3.Combinatorics.Graph.HierarchyDemocracyRefutation.result at 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "hypotheses": "The underlying undirected graph is connected.",
+      "nonvacuity": "The six-vertex counterexample has a spanning tree after forgetting arc directions.",
+      "quantifiers": "Every graph in the finite matrix domain.",
+      "scope_and_credit": "Giannis Moutsinas, Choudhry Shuaib, Weisi Guo and Stephen Jarvis posed the weighted conjecture in arXiv:1908.04358v4 (7 October 2020), §3.2, p. 9. The same authors' 2019 v2 contains the unweighted predecessor. The later Lean refutation is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Laplacian can be singular and the linear system can be inconsistent.",
+      "clause": "forward-operator",
+      "conclusion": "The forward residual is the Euclidean norm of Mx minus d.",
+      "definitions": "The in-degree is the column sum. The operator is the transpose of the in-degree Laplacian, with its diagonal given by those column sums.",
+      "dependencies": "The frozen target uses Mathlib real matrices, Euclidean norms, finite sums, and SimpleGraph.fromRel and Connected. The proof uses the fixed declaration D5.S3.Combinatorics.Graph.HierarchyDemocracyRefutation.result at 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "hypotheses": "The same directed adjacency is used in the Laplacian and in all degree sums.",
+      "nonvacuity": "The displayed six-vertex witness has column sums (2, 1, 1, 2, 3, 3).",
+      "quantifiers": "Every vertex and every candidate level vector over the reals.",
+      "scope_and_credit": "Giannis Moutsinas, Choudhry Shuaib, Weisi Guo and Stephen Jarvis posed the weighted conjecture in arXiv:1908.04358v4 (7 October 2020), §3.2, p. 9. The same authors' 2019 v2 contains the unweighted predecessor. The later Lean refutation is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In finite dimensions the residual minimizers form a nonempty affine subspace and have a unique least-norm member.",
+      "clause": "minimum-norm-levels",
+      "conclusion": "The coefficient uses the same g selected by the nested minimizations.",
+      "definitions": "The first conjunct expresses global least squares. The second compares the Euclidean norm of g with that of every residual minimizer.",
+      "dependencies": "The frozen target uses Mathlib real matrices, Euclidean norms, finite sums, and SimpleGraph.fromRel and Connected. The proof uses the fixed declaration D5.S3.Combinatorics.Graph.HierarchyDemocracyRefutation.result at 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "hypotheses": "The levels are the minimum-norm least-squares solution of Definition 3.1.",
+      "nonvacuity": "The pinned result constructs a g and verifies both minimization conditions directly.",
+      "quantifiers": "Quantifies over all g satisfying the two minimization conditions, with the residual compared across every real vector.",
+      "scope_and_credit": "Giannis Moutsinas, Choudhry Shuaib, Weisi Guo and Stephen Jarvis posed the weighted conjecture in arXiv:1908.04358v4 (7 October 2020), §3.2, p. 9. The same authors' 2019 v2 contains the unweighted predecessor. The later Lean refutation is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive total weight makes the edge-weighted mean defined. A singleton without arcs is outside that domain. Extending the mean by zero when the total weight vanishes gives coefficient one and preserves the universal upper-bound question.",
+      "clause": "total-weight",
+      "conclusion": "The coefficient is computed using a defined weighted mean.",
+      "definitions": "The sum of all entries equals the sum of arc weights because non-arcs contribute zero.",
+      "dependencies": "The frozen target uses Mathlib real matrices, Euclidean norms, finite sums, and SimpleGraph.fromRel and Connected. The proof uses the fixed declaration D5.S3.Combinatorics.Graph.HierarchyDemocracyRefutation.result at 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "hypotheses": "The graph has positive total arc weight.",
+      "nonvacuity": "The six-vertex witness has total arc weight twelve.",
+      "quantifiers": "The total runs over every ordered vertex pair.",
+      "scope_and_credit": "Giannis Moutsinas, Choudhry Shuaib, Weisi Guo and Stephen Jarvis posed the weighted conjecture in arXiv:1908.04358v4 (7 October 2020), §3.2, p. 9. The same authors' 2019 v2 contains the unweighted predecessor. The later Lean refutation is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Arcs absent from the graph contribute zero. Opposite arcs are counted as separate arcs.",
+      "clause": "forward-coefficient",
+      "conclusion": "The coefficient equals one minus the edge-weighted mean of forward differences.",
+      "definitions": "The forward difference on i → j is g_j minus g_i and its multiplier is the arc weight.",
+      "dependencies": "The frozen target uses Mathlib real matrices, Euclidean norms, finite sums, and SimpleGraph.fromRel and Connected. The proof uses the fixed declaration D5.S3.Combinatorics.Graph.HierarchyDemocracyRefutation.result at 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "hypotheses": "The same total arc weight from the graph normalizes the numerator.",
+      "nonvacuity": "The pinned witness evaluates exactly to 901/898.",
+      "quantifiers": "The sum counts each directed arc once, including arcs whose level differences coincide.",
+      "scope_and_credit": "Giannis Moutsinas, Choudhry Shuaib, Weisi Guo and Stephen Jarvis posed the weighted conjecture in arXiv:1908.04358v4 (7 October 2020), §3.2, p. 9. The same authors' 2019 v2 contains the unweighted predecessor. The later Lean refutation is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive total weight makes the edge-weighted mean defined. A singleton without arcs is outside that domain. Extending the mean by zero when the total weight vanishes gives coefficient one and preserves the universal upper-bound question.",
+      "clause": "forward-upper-bound",
+      "conclusion": "The proposed bound is the non-strict inequality eta_f(G) ≤ 1.",
+      "definitions": "The frozen coefficient is the forward coefficient of Definition 3.2.",
+      "dependencies": "The frozen target uses Mathlib real matrices, Euclidean norms, finite sums, and SimpleGraph.fromRel and Connected. The proof uses the fixed declaration D5.S3.Combinatorics.Graph.HierarchyDemocracyRefutation.result at 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "hypotheses": "The matrix, connectivity, positive total weight and level hypotheses are in force.",
+      "nonvacuity": "The pinned result disproves the bound on a graph with six vertices and twelve unit arcs.",
+      "quantifiers": "The inequality applies to every finite order, graph satisfying the hypotheses and its minimum-norm forward level vector.",
+      "scope_and_credit": "Giannis Moutsinas, Choudhry Shuaib, Weisi Guo and Stephen Jarvis posed the weighted conjecture in arXiv:1908.04358v4 (7 October 2020), §3.2, p. 9. The same authors' 2019 v2 contains the unweighted predecessor. The later Lean refutation is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "485319de62b4949318551fa07c368b52e93962e07721a542c86505d1ad115e4c",
+  "repository": "lean4human/L4H-20261208-195536-C43F-MoutsinasConjecture36ForwardDemocracyCoefficientBound",
+  "reviewer_operation": "site-review-YQ4Dgzxx6Vd-l2wz8ibfcw1Y186RWfOd-jLZIGz8veo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English statement and the registered Chinese statement preserve the forward inequality of Conjecture 3.6. The clauses cover the graph domain, weak connectivity, the degree and Laplacian conventions, both minimization conditions, definedness of the weighted mean, its formula and the full universal inequality. Definitions 3.1–3.2 and Appendix B's explicit weighted sums establish the edge-weighted reading. Transposing a graph preserves the domain and identifies the other direction in the first bullet. The frozen target and fixed upstream claim are Lean-equivalent because zero total weight gives coefficient one under totalized division.",
+  "source_digest": "ebb2bb121aa5a3a48e0a8dd8346c53ebdabf864384a119182bee838c2a22b3c4",
+  "target_id": "proposition"
+}
